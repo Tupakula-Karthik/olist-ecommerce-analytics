@@ -19,8 +19,24 @@ Snowflake (SQL), Power BI (DAX, import mode), Olist dataset from Kaggle.
 - Credit cards account for about 78% of payment value.
 
 ## Dashboard
-Page 1: Overview | Page 2: Delivery & Geography | Page 3: Products & Customers
-(add screenshots here)
+
+![Overview](images/01_overview.png)
+
+The report has 3 pages: an **Overview** page (KPI cards, payment mix, monthly revenue, review score by delivery status, top categories), **Delivery & Geography** and **Products & Customers**. A year slicer drives the cards and charts on each page.
+
+Download the Power BI file: `Olist_Dashboard.pbix` (attached to this repository). Open it with Power BI Desktop. It is in Import mode, so it works without a Snowflake connection.
+
+## More pages
+
+### Delivery & Geography
+![Delivery & Geography](images/02_delivery_geography.png)
+
+Late-delivery rate by state on a Brazil map next to the top 10 states by late %. The northeast is worst: AL 23.9% (413 orders), MA 19.7%, CE 15.3%. The review score chart shows 57K five-star and 11K one-star reviews.
+
+### Products & Customers
+![Products & Customers](images/03_products_customers.png)
+
+Top 10 categories with orders, revenue and average review score (3.97 to 4.18), plus the top 10 states by order volume. SP leads with 42K orders, then RJ and MG.
 
 ## Files
 - `sql/` : queries used for the analysis
