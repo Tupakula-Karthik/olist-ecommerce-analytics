@@ -1,0 +1,76 @@
+// =====================================================================
+// Olist E-Commerce Analytics: Power BI DAX
+// Data imported from Snowflake (OLIST_DB.RAW) in Import mode
+// =====================================================================
+
+
+// ---------------------------------------------------------------------
+// CALCULATED COLUMNS
+// (create with Table tools > New column, with the table selected)
+// ---------------------------------------------------------------------
+
+// ORDERS table
+Delivery Status =
+IF(ISBLANK(orders[order_delivered_customer_date]), BLANK(),
+  IF(orders[order_delivered_customer_date] > orders[order_estimated_delivery_date],
+     "Late", "On time"))
+
+// ORDERS table (set Format to a month-year style, Data type = Date)
+Order Month =
+DATE(YEAR(orders[order_purchase_timestamp]),
+     MONTH(orders[order_purchase_timestamp]), 1)
+
+// ORDERS table (Summarization = Don't summarize); used by the Year slicer
+Order Year = YEAR(orders[order_purchase_timestamp])
+
+// CUSTOMERS table: maps state codes to the names the Brazil shape map expects
+State Name =
+SWITCH(customers[customer_state],
+  "AC","Acre","AL","Alagoas","AP","Amapa","AM","Amazonas","BA","Bahia",
+  "CE","Ceara","DF","Distrito Federal","ES","Espirito Santo","GO","Goias",
+  "MA","Maranhao","MT","Mato Grosso","MS","Mato Grosso do Sul",
+  "MG","Minas Gerais","PA","Para","PB","Paraiba","PR","Parana",
+  "PE","Pernambuco","PI","Piaui","RJ","Rio de Janeiro",
+  "RN","Rio Grande do Norte","RS","Rio Grande do Sul","RO","Rondonia",
+  "RR","Roraima","SC","Santa Catarina","SP","Sao Paulo","SE","Sergipe",
+  "TO","Tocantins")
+
+
+// ---------------------------------------------------------------------
+// MEASURES
+// (create with Home > New measure)
+// ---------------------------------------------------------------------
+
+Total Revenue = SUM(order_items[price])
+
+Avg Review Score = AVERAGE(reviews[review_score])
+
+Total Orders = DISTINCTCOUNT(orders[order_id])
+
+Late % =
+DIVIDE(
+  CALCULATE(COUNTROWS(orders), orders[Delivery Status] = "Late"),
+  CALCULATE(COUNTROWS(orders), orders[Delivery Status] <> BLANK())
+)
+
+Payment Value = SUM(payments[payment_value])
+
+Review Count = COUNTROWS(reviews)
+
+Category Orders = DISTINCTCOUNT(order_items[order_id])
+
+
+// ---------------------------------------------------------------------
+// MODEL NOTES
+// ---------------------------------------------------------------------
+// Relationships (single direction unless noted):
+//   orders[order_id]        -> order_items[order_id]
+//   orders[order_id]        -> reviews[order_id]
+//   orders[order_id]        -> payments[order_id]
+//   orders[customer_id]     -> customers[customer_id]
+//   order_items[product_id] -> products[product_id]
+//   order_items[seller_id]  -> sellers[seller_id]
+//   products[product_category_name]
+//                           -> category_translation[product_category_name]
+// Cross-filter direction between ORDERS and ORDER_ITEMS set to Both,
+// so Avg Review Score varies by product category.
