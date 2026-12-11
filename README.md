@@ -24,7 +24,7 @@ Snowflake (SQL), Power BI (DAX, import mode), Olist dataset from Kaggle.
 
 The report has 3 pages: an **Overview** page (KPI cards, payment mix, monthly revenue, review score by delivery status, top categories), **Delivery & Geography** and **Products & Customers**. A year slicer drives the cards and charts on each page.
 
-Download the Power BI file: `Olist_Dashboard.pbix` (attached to this repository). Open it with Power BI Desktop. It is in Import mode, so it works without a Snowflake connection.
+Download the Power BI file: `Olist_Dashboard.pbix` is attached to the [Releases page](../../releases) of this repository. Open it with Power BI Desktop. It is in Import mode, so it works without a Snowflake connection.
 
 ## More pages
 
