@@ -39,9 +39,10 @@ Late-delivery rate by state on a Brazil map next to the top 10 states by late %.
 Top 10 categories with orders, revenue and average review score (3.97 to 4.18), plus the top 10 states by order volume. SP leads with 42K orders, then RJ and MG.
 
 ## Files
-- `sql/` : queries used for the analysis
-- `Olist_Dashboard.pbix` : Power BI report (data is imported, so it opens without Snowflake)
-- `images/` : dashboard screenshots
+- `olist_snowflake_queries.sql`: Snowflake SQL queries used for the analysis
+- `olist_powerbi_dax.dax`: DAX measures and calculated columns
+- `images/`: dashboard screenshots
+- `Olist_Dashboard.pbix`: Power BI report, attached to the [Releases page](../../releases)
 
 ## Data
 https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
